@@ -5,16 +5,16 @@ import DocumentMeta from 'react-document-meta';
 import Titlebox from "./components/titlebox"
 import DetandToolbox from "./components/detailandtoolbox"
 import Footdetail from "./components/footerdetails"
+import thewords from "./words"
 
 export default class Collection extends Component {
     constructor(props) {
     super(props);
     this.state = {
       newheadline : <div className="headlinebox"><p className="headlinetext">Looks better on desktop or laptop :)</p></div>,
-      thewords: ["THERE WAS A LIGHT AT THE END OF THIS TUNNEL", "MOURNING GOWN & ALL", "WITH A GOD DAMN FROWN", "& HERE I THOUGHT IT WAS ALL FUN & GAMES", "ANOTHER NIGHT SPENT BY CANDLE LIGHT", "A QUICK STROLL IN THE RAIN", "LOVE PILES OF FALLEN LEAVES & WET GRASS", "SPEAK UP - SAY WHAT - NOT SURE - ANOTHER DAY", "HARD TO REMEMBER & EASY TO FORGET", "LIKE AN ALLEY WHERE REFUSE IS DISCARDED", "HALLOWED GROUND FOR THOSE WHO WANT, FOR THOSE WHO NEED", "DOVES OF A FLOCK ALL LOOK THE SAME SPICED & STEWED", "LONG NIGHTS SPENT, LONG NIGHTS PENT, LONG NIGHTS NEED A TENT", "IF YOU ASK ME ETERNITY WOULD HAVE BEEN KINDER", "LOOKING FOR KIND & RESERVED CATS : CAN PROVIDE COMPANY", "HAIR LIKE PIANO WIRE, FACE LIKE WORN TYRES"],
+      thewords: thewords,
 
     }
-    this.getThumbText = this.getThumbText.bind(this)
 }
 
   getThumbText = (theTB) => {
@@ -22,7 +22,7 @@ export default class Collection extends Component {
     }
 
 
-componentWillMount() {
+componentDidMount() {
   this.setState({thep1 : <p className="bgweirdtextbw" style={{lineHeight:(Math.random() * (1)).toFixed(2)+'em', animationName: 'parentwrapbw', animationDuration: (Math.random() * (15-2)+2).toFixed(2)+'s', animationTimingFunction: 'linear', animationIterationCount: 'infinite', animationDelay: (Math.random() * (7)).toFixed(2)+'s',fontSize: (Math.random() * (8-3)+3).toFixed(3)+'em', opacity: (Math.random() * (0.7-0.3)+0.3).toFixed(3), top:(Math.random() * (105-5)+5)+'%' }}>{this.state.thewords[Math.floor(Math.random() * Math.floor(this.state.thewords.length))]}</p>,
     thep2 : <p className="bgweirdtextbw" style={{lineHeight:(Math.random() * (1)).toFixed(2)+'em', animationName: 'parentwrapbw', animationDuration: (Math.random() * (15-2)+2).toFixed(2)+'s', animationTimingFunction: 'linear', animationIterationCount: 'infinite', animationDelay: (Math.random() * (7)).toFixed(2)+'s',fontSize: (Math.random() * (8-3)+3).toFixed(3)+'em', opacity: (Math.random() * (0.7-0.3)+0.3).toFixed(3), top:(Math.random() * (105-5)+5)+'%' }}>{this.state.thewords[Math.floor(Math.random() * Math.floor(this.state.thewords.length))]}</p>,
     thep3 : <p className="bgweirdtextbw" style={{lineHeight:(Math.random() * (1)).toFixed(2)+'em', animationName: 'parentwrapbw', animationDuration: (Math.random() * (15-2)+2).toFixed(2)+'s', animationTimingFunction: 'linear', animationIterationCount: 'infinite', animationDelay: (Math.random() * (7)).toFixed(2)+'s',fontSize: (Math.random() * (8-3)+3).toFixed(3)+'em', opacity: (Math.random() * (0.7-0.3)+0.3).toFixed(3), top:(Math.random() * (105-5)+5)+'%' }}>{this.state.thewords[Math.floor(Math.random() * Math.floor(this.state.thewords.length))]}</p>,

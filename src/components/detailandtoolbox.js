@@ -1,5 +1,5 @@
 import React, { Component } from "react"
-import { Link, Route, Redirect } from 'react-router-dom';
+import { Link, Route, Redirect, Switch } from 'react-router-dom';
 
 import Clocktick from "./clocktick"
 
@@ -25,7 +25,6 @@ export default class DetandToolbox extends Component {
     this.onHoverChangeTBaptit = this.onHoverChangeTBaptit.bind(this)
     this.onHoverChangeTBaspir = this.onHoverChangeTBaspir.bind(this)
     this.onHoverChangeTBlog = this.onHoverChangeTBlog.bind(this)
-    this.getThumbTexttodetbox = this.getThumbTexttodetbox.bind(this)
 
 }
 
@@ -93,27 +92,21 @@ onHoverLeave() {
         this.props.onSelectTB(tb);
 }
 
-componentWillMount() {
-         if(window.innerWidth>1900 && window.innerHeight >1000 ) {
-            require('../App.css');
-         } else {
-            require('../App.css');
-         }
-    }
-
   render() {
   return (
   <div className="bigtoolbox">
-    <Redirect to="/about" />
     <div className="middlebox">
       <div className="contextbox">
         <div className="contentinside">
-          <Route path="/about" render={() => <Aboutme onSelectTBdetbox={this.getThumbTexttodetbox} />} />
-          <Route path="/portfolio" render={() => <Portfoliohere onSelectTBdetbox={this.getThumbTexttodetbox} />} />
-          <Route path="/resume" render={() => <Resume onSelectTBdetbox={this.getThumbTexttodetbox} />} />
-          <Route path="/aptitude" render={() => <Aptitude onSelectTBdetbox={this.getThumbTexttodetbox} />} />
-          <Route path="/aspiredom" render={() => <Aspiredom onSelectTBdetbox={this.getThumbTexttodetbox}/>} />
-          <Route path="/contact" render={() => <Contact onSelectTBdetbox={this.getThumbTexttodetbox} />} />
+          <Switch>
+            <Route path="/about" render={() => <Aboutme onSelectTBdetbox={this.getThumbTexttodetbox} />} />
+            <Route path="/portfolio" render={() => <Portfoliohere onSelectTBdetbox={this.getThumbTexttodetbox} />} />
+            <Route path="/resume" render={() => <Resume onSelectTBdetbox={this.getThumbTexttodetbox} />} />
+            <Route path="/aptitude" render={() => <Aptitude onSelectTBdetbox={this.getThumbTexttodetbox} />} />
+            <Route path="/aspiredom" render={() => <Aspiredom onSelectTBdetbox={this.getThumbTexttodetbox}/>} />
+            <Route path="/contact" render={() => <Contact onSelectTBdetbox={this.getThumbTexttodetbox} />} />
+            <Redirect to="/about" />
+          </Switch>
       <div className="detlinksbox">
         <div className="linkboxwrap1">
           <a className="detthumbnail" target="_blank" rel="noopener noreferrer" href="https://github.com/AHTARazzak"><div onMouseEnter={this.onHoverChangeTBgit} onMouseLeave={this.onHoverLeave} className="linkbox1"></div></a>

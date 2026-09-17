@@ -3,9 +3,6 @@ import React, { Component } from "react"
 export default class Titlebox extends Component {
   constructor(props){
     super(props);
-    this.state = {
-      newheadline : <div className="headlinebox"><p className="headlinetext">At your service</p></div>,
-    }
     this.onHoverChangeTB = this.onHoverChangeTB.bind(this)
     this.onHoverLeave = this.onHoverLeave.bind(this)
   }
