@@ -1,3 +1,8 @@
 [build]
   command = "yarn build"
   publish = "build" # create-react-app builds to this folder, Netlify serves it statically
+
+[build.environment]
+  # react-scripts 3 (webpack 4) hashes with MD4, which OpenSSL 3 (Node 17+) no longer
+  # supports without this flag. See: https://github.com/webpack/webpack/issues/14532
+  NODE_OPTIONS = "--openssl-legacy-provider"
